@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unique Home Patient Care Pvt. Ltd. | Professional Nursing &amp; Caretaker at Home</title>
+    <link rel="icon" type="image/png" href="assets/logo.png">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 50: '#f0fdf4', 100: '#dcfce7', 600: '#16a34a', 700: '#15803d', dark: '#064e3b' }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Leaflet Map CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-slate-50 text-slate-800 font-sans antialiased relative" id="top">
+
+    <!-- Top Emergency Bar (Location & Contact Numbers Only - Consistent Across All Devices) -->
+    <div class="bg-emerald-900 text-white text-xs py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center gap-1.5 truncate">
+                <i class="fa-solid fa-location-dot text-emerald-400 shrink-0"></i>
+                <span class="truncate">Patel Nagar, East Central Delhi - 110008</span>
+            </div>
+            <div class="flex items-center gap-3 font-semibold shrink-0">
+                <a href="tel:+919621099003" class="hover:text-emerald-300 flex items-center gap-1">
+                    <i class="fa-solid fa-phone"></i> +91-8874154462
+                </a>
+                <span>|</span>
+                <a href="tel:+918840348116" class="hover:text-emerald-300 flex items-center gap-1">
+                    <i class="fa-solid fa-phone"></i> +91-9580325626
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Navbar -->
+    <nav class="bg-white shadow-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-3.5 flex justify-between items-center gap-2 sm:gap-3">
+            <!-- 1. Left: Logo Image + Unique Home Text (Phone, Tab & Laptop) -->
+            <a href="#top" class="flex items-center gap-2 sm:gap-2.5 text-emerald-800 shrink-0 min-w-0">
+                <img src="assets/logo.png" alt="Unique Home Patient Care Pvt. Ltd. Logo"
+                    class="w-9 h-9 sm:w-11 sm:h-11 rounded-full object-cover border border-slate-200 shadow-sm shrink-0">
+                <div class="leading-tight">
+                    <span class="block text-xs sm:text-xl font-bold leading-none">Unique Home</span>
+                    <span class="block text-[9px] sm:text-[11px] text-slate-500 font-normal tracking-wider">PATIENT CARE PVT. LTD.</span>
+                </div>
+            </a>
+
+            <!-- Center: Desktop / Tablet Nav Links -->
+            <div class="hidden lg:flex items-center gap-7 font-medium text-slate-600 text-sm">
+                <a href="#top" class="hover:text-emerald-600 transition">Home</a>
+                <a href="#services" class="hover:text-emerald-600 transition">Services</a>
+                <a href="#equipments" class="hover:text-emerald-600 transition">Equipments</a>
+                <a href="#gallery" class="hover:text-emerald-600 transition">Gallery</a>
+                <a href="#team" class="hover:text-emerald-600 transition">Medical Team</a>
+                <a href="#contact" class="hover:text-emerald-600 transition">Contact</a>
+            </div>
+
+            <!-- 2. Emergency Button + 3. Hamburger Icon on Right -->
+            <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+                <button type="button" onclick="openModal('Emergency Care')"
+                    class="bg-red-600 hover:bg-red-700 text-white text-[11px] sm:text-sm px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl font-semibold shadow-sm transition flex items-center gap-1.5 sm:gap-2 animate-pulse shrink-0">
+                    <i class="fa-solid fa-triangle-exclamation text-xs sm:text-sm"></i>
+                    <span>Emergency Care</span>
+                </button>
+
+                <a href="tel:+919621099003"
+                    class="hidden lg:flex bg-emerald-600 hover:bg-emerald-700 text-white text-sm px-4 py-2.5 rounded-xl font-semibold transition items-center gap-2">
+                    <i class="fa-solid fa-phone"></i> Call Now
+                </a>
+
+                <button type="button" onclick="openMobileDrawer()" aria-label="Open Navigation Menu"
+                    class="lg:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 hover:bg-emerald-50 text-slate-800 hover:text-emerald-700 flex items-center justify-center text-base sm:text-lg transition shrink-0">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Left Side Slide-In Drawer (60% Width, Full Height, Touch Backdrop to Close) -->
+    <div id="mobileDrawerBackdrop" onclick="closeMobileDrawer()"
+        class="fixed inset-0 bg-slate-950/60 backdrop-blur-[2px] z-50 hidden opacity-0 transition-opacity duration-300 lg:hidden">
+        <aside id="mobileDrawerPanel" onclick="event.stopPropagation()"
+            class="w-[60vw] max-w-xs h-full bg-white shadow-2xl flex flex-col justify-between transform -translate-x-full transition-transform duration-300 ease-out">
+            <div>
+                <!-- Drawer Header with Logo + Text & Close Cross Button -->
+                <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-emerald-50/60">
+                    <a href="#top" onclick="closeMobileDrawer()"
+                        class="flex items-center gap-2.5 text-emerald-900 font-bold">
+                        <img src="assets/logo.png" alt="Unique Home Patient Care Pvt. Ltd. Logo"
+                            class="w-9 h-9 rounded-full object-cover border border-slate-200 shrink-0">
+                        <div class="leading-tight">
+                            <span class="block text-sm">Unique Home</span>
+                            <span class="block text-[10px] text-slate-500 font-normal tracking-wider">PATIENT CARE</span>
+                        </div>
+                    </a>
+                    <button type="button" onclick="closeMobileDrawer()" aria-label="Close Menu"
+                        class="w-9 h-9 rounded-xl bg-white hover:bg-red-50 text-slate-600 hover:text-red-600 border border-slate-200 flex items-center justify-center transition shrink-0">
+                        <i class="fa-solid fa-xmark text-base"></i>
+                    </button>
+                </div>
+
+                <!-- Drawer Navigation Links -->
+                <div class="p-4 flex flex-col gap-1.5 text-sm font-semibold text-slate-700">
+                    <a href="#top" onclick="closeMobileDrawer()"
+                        class="flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition">
+                        <i class="fa-solid fa-house w-4 text-emerald-600"></i> Home
+                    </a>
+                    <a href="#services" onclick="closeMobileDrawer()"
+                        class="flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition">
+                        <i class="fa-solid fa-heart-pulse w-4 text-emerald-600"></i> Services
+                    </a>
+                    <a href="#equipments" onclick="closeMobileDrawer()"
+                        class="flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition">
+                        <i class="fa-solid fa-kit-medical w-4 text-emerald-600"></i> Equipments
+                    </a>
+                    <a href="#gallery" onclick="closeMobileDrawer()"
+                        class="flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition">
+                        <i class="fa-solid fa-images w-4 text-emerald-600"></i> Gallery
+                    </a>
+                    <a href="#team" onclick="closeMobileDrawer()"
+                        class="flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition">
+                        <i class="fa-solid fa-user-doctor w-4 text-emerald-600"></i> Medical Team
+                    </a>
+                    <a href="#contact" onclick="closeMobileDrawer()"
+                        class="flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition">
+                        <i class="fa-solid fa-address-book w-4 text-emerald-600"></i> Contact
+                    </a>
+                </div>
+            </div>
+
+            <!-- Drawer Bottom Quick Action -->
+            <div class="p-4 border-t border-slate-100 space-y-2">
+                <button type="button" onclick="closeMobileDrawer(); openModal('Emergency Care');"
+                    class="w-full bg-red-600 hover:bg-red-700 text-white text-xs py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Emergency Care
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Hero Section with Full-Width Banner Slider -->
+    <header class="relative bg-gradient-to-b from-emerald-50 via-white to-slate-50 pb-12 lg:pb-16 overflow-hidden">
+
+        <!-- Full-Width Edge-to-Edge Banner Slider (5 Slides, Touch & Mouse Swipeable) -->
+        <div id="heroBannerViewport"
+            class="relative max-w-full overflow-hidden shadow-md border-b border-emerald-100 h-64 sm:h-80 md:h-[420px] lg:h-[480px] w-full group cursor-grab active:cursor-grabbing select-none touch-pan-y">
+            <div id="heroBannerSlider" class="flex h-full transition-transform duration-700 ease-in-out">
+
+                <!-- Slide 1 -->
+                <div class="min-w-full h-full relative flex-shrink-0">
+                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1600&q=80"
+                        alt="24/7 Home Medical Support" draggable="false"
+                        class="w-full h-full object-cover pointer-events-none">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-emerald-950/80 via-emerald-950/20 to-transparent flex items-end">
+                        <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 pb-8 sm:pb-12">
+                            <span
+                                class="bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2 inline-block">24/7
+                                Professional Support</span>
+                            <h2 class="text-white text-xl sm:text-3xl lg:text-4xl font-extrabold max-w-3xl">Dedicated
+                                medical professionals bringing comfort and healing to your home.</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="min-w-full h-full relative flex-shrink-0">
+                    <img src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=1600&q=80"
+                        alt="Expert Nursing Care" draggable="false"
+                        class="w-full h-full object-cover pointer-events-none">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-emerald-950/80 via-emerald-950/20 to-transparent flex items-end">
+                        <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 pb-8 sm:pb-12">
+                            <span
+                                class="bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2 inline-block">Expert
+                                Nursing Care</span>
+                            <h2 class="text-white text-xl sm:text-3xl lg:text-4xl font-extrabold max-w-3xl">
+                                Compassionate patient attendants and trained nurses at your service.</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="min-w-full h-full relative flex-shrink-0">
+                    <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1600&q=80"
+                        alt="Elderly and Senior Care" draggable="false"
+                        class="w-full h-full object-cover pointer-events-none">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-emerald-950/80 via-emerald-950/20 to-transparent flex items-end">
+                        <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 pb-8 sm:pb-12">
+                            <span
+                                class="bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2 inline-block">Elderly
+                                &amp; Senior Care</span>
+                            <h2 class="text-white text-xl sm:text-3xl lg:text-4xl font-extrabold max-w-3xl">Reliable
+                                support for senior citizens with daily routine and mobility.</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 4 -->
+                <div class="min-w-full h-full relative flex-shrink-0">
+                    <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1600&q=80"
+                        alt="Critical and ICU Setup" draggable="false"
+                        class="w-full h-full object-cover pointer-events-none">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-emerald-950/80 via-emerald-950/20 to-transparent flex items-end">
+                        <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 pb-8 sm:pb-12">
+                            <span
+                                class="bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2 inline-block">Critical
+                                &amp; ICU Setup</span>
+                            <h2 class="text-white text-xl sm:text-3xl lg:text-4xl font-extrabold max-w-3xl">
+                                Hospital-grade ICU setup and life-saving equipment at home.</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 5 -->
+                <div class="min-w-full h-full relative flex-shrink-0">
+                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1600&q=80"
+                        alt="Doctor Home Visit and Physiotherapy" draggable="false"
+                        class="w-full h-full object-cover pointer-events-none">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-emerald-950/80 via-emerald-950/20 to-transparent flex items-end">
+                        <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 pb-8 sm:pb-12">
+                            <span
+                                class="bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2 inline-block">Doctor
+                                Visits &amp; Rehab</span>
+                            <h2 class="text-white text-xl sm:text-3xl lg:text-4xl font-extrabold max-w-3xl">Timely
+                                physician checkups and personalized recovery care right at home.</h2>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Prev / Next Arrows -->
+            <button type="button" onclick="moveBannerSlide(-1)" aria-label="Previous Banner"
+                class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 bg-white/85 hover:bg-white text-slate-800 rounded-full flex items-center justify-center shadow-md transition z-10">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button type="button" onclick="moveBannerSlide(1)" aria-label="Next Banner"
+                class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 bg-white/85 hover:bg-white text-slate-800 rounded-full flex items-center justify-center shadow-md transition z-10">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <!-- Slide Dots -->
+            <div id="heroBannerDots"
+                class="absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10">
+                <button type="button" onclick="goToBannerSlide(0)" aria-label="Slide 1"
+                    class="w-2.5 h-2.5 rounded-full bg-white transition-all"></button>
+                <button type="button" onclick="goToBannerSlide(1)" aria-label="Slide 2"
+                    class="w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white/80 transition-all"></button>
+                <button type="button" onclick="goToBannerSlide(2)" aria-label="Slide 3"
+                    class="w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white/80 transition-all"></button>
+                <button type="button" onclick="goToBannerSlide(3)" aria-label="Slide 4"
+                    class="w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white/80 transition-all"></button>
+                <button type="button" onclick="goToBannerSlide(4)" aria-label="Slide 5"
+                    class="w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white/80 transition-all"></button>
+            </div>
+        </div>
+
+        <!-- Main Hero Grid -->
+        <div
+            class="max-w-7xl mx-auto px-4 pt-8 sm:pt-10 lg:pt-14 grid lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-12 items-center">
+            <div class="space-y-5 sm:space-y-6 min-w-0">
+                <div
+                    class="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">
+                    <i class="fa-solid fa-shield-heart"></i> Trusted Healthcare Team
+                </div>
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight">
+                    Professional Health &amp; Patient Care <span class="text-emerald-600">At Your Home</span>
+                </h1>
+                <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                    Experience peace of mind with our expert nurses, trained caretakers, physiotherapists, and home ICU
+                    setups delivered right to your doorstep.
+                </p>
+                <div class="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 pt-1">
+                    <button type="button" onclick="openModal('General Care Service')"
+                        class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white px-6 sm:px-7 py-3.5 rounded-xl font-semibold shadow-lg shadow-emerald-600/20 transition flex items-center justify-center gap-2 text-sm sm:text-base">
+                        <i class="fa-solid fa-calendar-check"></i> Book Care Service
+                    </button>
+                    <a href="https://wa.me/919621099003?text=Hello,%20I%20want%20to%20inquire%20about%20Home%20Patient%20Care%20services."
+                        target="_blank" rel="noopener noreferrer"
+                        class="w-full sm:w-auto bg-white hover:bg-slate-100 text-emerald-700 border border-emerald-300 px-6 sm:px-7 py-3.5 rounded-xl font-semibold transition flex items-center justify-center gap-2 text-sm sm:text-base">
+                        <i class="fa-brands fa-whatsapp text-green-600 text-xl"></i> Chat on WhatsApp
+                    </a>
+                </div>
+                <div
+                    class="grid grid-cols-3 gap-2 sm:gap-4 pt-6 sm:pt-8 border-t border-slate-200 text-center sm:text-left">
+                    <div class="min-w-0">
+                        <div class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900">2,500+</div>
+                        <div class="text-[11px] sm:text-xs text-slate-500 font-medium leading-snug">Total Clients</div>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900">21+</div>
+                        <div class="text-[11px] sm:text-xs text-slate-500 font-medium leading-snug">Specialized Services</div>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900">534+</div>
+                        <div class="text-[11px] sm:text-xs text-slate-500 font-medium leading-snug">Trained Team</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Booking Form -->
+            <div
+                class="bg-white p-5 sm:p-8 rounded-2xl sm:rounded-3xl shadow-xl border border-emerald-100 relative min-w-0">
+                <div
+                    class="absolute -top-3 right-4 sm:right-6 bg-emerald-600 text-white text-[11px] sm:text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                    Fast Response</div>
+                <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mb-1">Request Instant Service</h3>
+                <p class="text-slate-500 text-xs mb-5 sm:mb-6">Fill details and choose how you want to send your
+                    request.</p>
+                <form id="heroForm" onsubmit="submitHeroForm(event)" class="space-y-4">
+                    <div>
+                        <label for="hName"
+                            class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Patient /
+                            Your Name</label>
+                        <input type="text" id="hName" required
+                            class="w-full min-w-0 px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                            placeholder="Enter full name">
+                    </div>
+                    <div>
+                        <label for="hPhone"
+                            class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Phone
+                            Number</label>
+                        <input type="tel" id="hPhone" required pattern="[0-9]{10}" maxlength="10" inputmode="numeric"
+                            class="w-full min-w-0 px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                            placeholder="10-digit mobile number">
+                    </div>
+                    <div>
+                        <label for="hService"
+                            class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Select
+                            Required Service</label>
+                        <select id="hService"
+                            class="w-full min-w-0 px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white">
+                            <option>Attendant Care at Home</option>
+                            <option>Fully Trained Nurse Care</option>
+                            <option>Semi-Nurse Care</option>
+                            <option>Emergency Care at Home</option>
+                            <option>Doctor Visit at Home</option>
+                            <option>ICU Setup at Home</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Send
+                            Request Via:</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+                            <label
+                                class="flex items-center gap-2 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 text-xs font-medium min-w-0">
+                                <input type="radio" name="sendMethod" value="whatsapp" checked
+                                    class="text-emerald-600 focus:ring-emerald-500 shrink-0">
+                                <i class="fa-brands fa-whatsapp text-green-600 text-base shrink-0"></i>
+                                <span class="truncate">WhatsApp</span>
+                            </label>
+                            <label
+                                class="flex items-center gap-2 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 text-xs font-medium min-w-0">
+                                <input type="radio" name="sendMethod" value="email"
+                                    class="text-emerald-600 focus:ring-emerald-500 shrink-0">
+                                <i class="fa-solid fa-envelope text-blue-600 text-base shrink-0"></i>
+                                <span class="truncate">Email (Gmail)</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div id="heroFormStatus" class="hidden text-xs font-medium rounded-xl px-3.5 py-2.5"></div>
+                    <button type="submit" id="heroSubmitBtn"
+                        class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3.5 rounded-xl transition shadow-md text-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i> Submit Request Now
+                    </button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 px-4 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <span class="text-emerald-600 font-semibold text-sm uppercase tracking-wider">Professional Health Care
+                Services</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-4">Our Specialized Medical Support
+            </h2>
+            <p class="text-slate-600">Comprehensive medical support and personal care delivered by certified
+                professionals in your home environment.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div
+                class="bg-white rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition overflow-hidden flex flex-col justify-between">
+                <div>
+                    <div class="h-48 w-full overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=600&q=80"
+                            alt="Attendant Care"
+                            class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Attendant Care</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">Professional support designed to enhance
+                            daily living, hygiene, feeding, and personal companionship.</p>
+                        <ul class="space-y-2 text-xs text-slate-600 mb-6">
+                            <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i> Changing diapers &amp; bathing assistance</li>
+                            <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i> Timely food &amp; medicine administration</li>
+                            <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i> Mobility &amp; washroom assistance</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <button type="button" onclick="openModal('Attendant Care')"
+                        class="w-full bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 py-2.5 rounded-xl font-semibold text-sm transition">
+                        Enquire Now
+                    </button>
+                </div>
+            </div>
+
+            <div
+                class="bg-white rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition overflow-hidden flex flex-col justify-between">
+                <div>
+                    <div class="h-48 w-full overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80"
+                            alt="Semi-Nurse Care"
+                            class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Semi-Nurse Care</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">Intermediate medical procedures, device
+                            assistance, and compassionate professional companionship.</p>
+                        <ul class="space-y-2 text-xs text-slate-600 mb-6">
+                            <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i> Checking vitals (BP, Sugar, SpO2)</li>
+                            <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i> Insulin shots &amp; Ryle's tube feeding</li>
+                            <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i> Nebulizer, Oxygen &amp; BiPAP support</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <button type="button" onclick="openModal('Semi-Nurse Care')"
+                        class="w-full bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 py-2.5 rounded-xl font-semibold text-sm transition">
+                        Enquire Now
+                    </button>
+                </div>
+            </div>
+
+            <div
+                class="bg-white rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition overflow-hidden flex flex-col justify-between">
+                <div>
+                    <div class="h-48 w-full overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=600&q=80"
+                            alt="Fully Trained Nurse"
+                            class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Fully Trained Nurse</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">Expert medical support, complex device
+                            management, and critical care nursing at home.</p>
+                        <ul class="space-y-2 text-xs text-slate-600 mb-6">
+                            <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i> IV/IM Injections &amp; Infusions</li>
+                            <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i> Tracheostomy &amp; Colostomy care</li>
+                            <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i> Home ICU setup management</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <button type="button" onclick="openModal('Fully Trained Nurse')"
+                        class="w-full bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 py-2.5 rounded-xl font-semibold text-sm transition">
+                        Enquire Now
+                    </button>
+                </div>
+            </div>
+
+            <div
+                class="bg-white rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition overflow-hidden flex flex-col justify-between">
+                <div>
+                    <div class="h-48 w-full overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80"
+                            alt="Doctor Visit at Home"
+                            class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Doctor Visit at Home</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">Experienced physicians available for
+                            thorough physical examinations, diagnosis, and prescription at home.</p>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <button type="button" onclick="openModal('Doctor Visit at Home')"
+                        class="w-full bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 py-2.5 rounded-xl font-semibold text-sm transition">
+                        Enquire Now
+                    </button>
+                </div>
+            </div>
+
+            <div
+                class="bg-white rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition overflow-hidden flex flex-col justify-between">
+                <div>
+                    <div class="h-48 w-full overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=600&q=80"
+                            alt="On-Call Injection & Dressing"
+                            class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">On-Call Injection &amp; Dressing</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">Precision medical treatments, wound
+                            dressings, and prescribed injections administered safely by trained nurses.</p>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <button type="button" onclick="openModal('On-Call Injection & Dressing')"
+                        class="w-full bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 py-2.5 rounded-xl font-semibold text-sm transition">
+                        Enquire Now
+                    </button>
+                </div>
+            </div>
+
+            <div
+                class="bg-white rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition overflow-hidden flex flex-col justify-between">
+                <div>
+                    <div class="h-48 w-full overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=600&q=80"
+                            alt="Ambulance Service"
+                            class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Ambulance &amp; Emergency Care</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">Reliable emergency response, rapid
+                            medical assistance, and safe transit when every second counts.</p>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <button type="button" onclick="openModal('Ambulance Service')"
+                        class="w-full bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 py-2.5 rounded-xl font-semibold text-sm transition">
+                        Enquire Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Medical Equipments Section -->
+    <section id="equipments" class="py-16 sm:py-20 bg-emerald-50/50 px-4 border-y border-emerald-100">
+        <div class="max-w-7xl mx-auto">
+            <!-- Section Header -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12">
+                <div>
+                    <span
+                        class="inline-flex items-center gap-1.5 text-emerald-700 bg-emerald-100/80 px-3 py-1 rounded-full font-semibold text-xs uppercase tracking-wider">
+                        <i class="fa-solid fa-hospital-user"></i> Rental &amp; Purchase
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2.5">Medical Equipments at Home
+                    </h2>
+                    <p class="text-slate-600 text-xs sm:text-sm mt-1">Hospital-grade ICU and critical care equipment
+                        delivered and set up at home.</p>
+                </div>
+
+                <!-- Clean Compact Controls -->
+                <div class="flex items-center gap-2 self-start sm:self-auto">
+                    <button type="button" onclick="slideEquipments('left')" aria-label="Previous Equipment"
+                        class="w-10 h-10 bg-white hover:bg-emerald-600 hover:text-white text-emerald-800 rounded-xl shadow-sm border border-emerald-200 flex items-center justify-center transition">
+                        <i class="fa-solid fa-chevron-left text-sm"></i>
+                    </button>
+                    <button type="button" onclick="slideEquipments('right')" aria-label="Next Equipment"
+                        class="w-10 h-10 bg-white hover:bg-emerald-600 hover:text-white text-emerald-800 rounded-xl shadow-sm border border-emerald-200 flex items-center justify-center transition">
+                        <i class="fa-solid fa-chevron-right text-sm"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Slider Wrapper with Edge Arrows -->
+            <div class="relative group">
+                <button type="button" onclick="slideEquipments('left')" aria-label="Scroll Equipments Left"
+                    class="hidden md:flex absolute -left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-white/95 hover:bg-emerald-600 hover:text-white text-emerald-800 rounded-full shadow-md border border-emerald-200 items-center justify-center transition">
+                    <i class="fa-solid fa-arrow-left text-sm"></i>
+                </button>
+
+                <button type="button" onclick="slideEquipments('right')" aria-label="Scroll Equipments Right"
+                    class="hidden md:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-white/95 hover:bg-emerald-600 hover:text-white text-emerald-800 rounded-full shadow-md border border-emerald-200 items-center justify-center transition">
+                    <i class="fa-solid fa-arrow-right text-sm"></i>
+                </button>
+
+                <div id="equipmentSlider"
+                    class="flex gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth pb-3 cursor-grab active:cursor-grabbing select-none">
+
+                    <div
+                        class="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] snap-start bg-white rounded-2xl p-5 shadow-sm hover:shadow-md border border-slate-100 flex-shrink-0 flex flex-col justify-between transition">
+                        <div>
+                            <div class="h-44 bg-emerald-50 rounded-xl mb-4 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=600&q=80"
+                                    alt="Oxygen Concentrator" draggable="false"
+                                    class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                                <span
+                                    class="absolute top-2.5 left-2.5 bg-white/90 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">Respiratory</span>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-base sm:text-lg">Oxygen Concentrator</h4>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1">5L/10L continuous oxygen supply for
+                                respiratory support.</p>
+                        </div>
+                        <button type="button" onclick="openModal('Oxygen Concentrator Rental')"
+                            class="mt-5 w-full bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition">Book
+                            / Enquire</button>
+                    </div>
+
+                    <div
+                        class="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] snap-start bg-white rounded-2xl p-5 shadow-sm hover:shadow-md border border-slate-100 flex-shrink-0 flex flex-col justify-between transition">
+                        <div>
+                            <div class="h-44 bg-emerald-50 rounded-xl mb-4 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=600&q=80"
+                                    alt="BiPAP Machine" draggable="false"
+                                    class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                                <span
+                                    class="absolute top-2.5 left-2.5 bg-white/90 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">Airway
+                                    Care</span>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-base sm:text-lg">BiPAP / CPAP Machine</h4>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1">Advanced airway pressure support for sleep
+                                apnea &amp; COPD.</p>
+                        </div>
+                        <button type="button" onclick="openModal('BiPAP Machine Rental')"
+                            class="mt-5 w-full bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition">Book
+                            / Enquire</button>
+                    </div>
+
+                    <div
+                        class="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] snap-start bg-white rounded-2xl p-5 shadow-sm hover:shadow-md border border-slate-100 flex-shrink-0 flex flex-col justify-between transition">
+                        <div>
+                            <div class="h-44 bg-emerald-50 rounded-xl mb-4 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80"
+                                    alt="Electric Hospital Bed" draggable="false"
+                                    class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                                <span
+                                    class="absolute top-2.5 left-2.5 bg-white/90 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">Patient
+                                    Bed</span>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-base sm:text-lg">Electric Hospital Bed</h4>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1">Multi-function motorized patient bed with
+                                adjustable height.</p>
+                        </div>
+                        <button type="button" onclick="openModal('Electric Hospital Bed Rental')"
+                            class="mt-5 w-full bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition">Book
+                            / Enquire</button>
+                    </div>
+
+                    <div
+                        class="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] snap-start bg-white rounded-2xl p-5 shadow-sm hover:shadow-md border border-slate-100 flex-shrink-0 flex flex-col justify-between transition">
+                        <div>
+                            <div class="h-44 bg-emerald-50 rounded-xl mb-4 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80"
+                                    alt="Para Monitor" draggable="false"
+                                    class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                                <span
+                                    class="absolute top-2.5 left-2.5 bg-white/90 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">ICU
+                                    Monitor</span>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-base sm:text-lg">Para Monitor (ICU)</h4>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1">Tracks ECG, SpO2, NIBP, Respiration, and
+                                Temperature.</p>
+                        </div>
+                        <button type="button" onclick="openModal('ICU Para Monitor Rental')"
+                            class="mt-5 w-full bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition">Book
+                            / Enquire</button>
+                    </div>
+
+                    <div
+                        class="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] snap-start bg-white rounded-2xl p-5 shadow-sm hover:shadow-md border border-slate-100 flex-shrink-0 flex flex-col justify-between transition">
+                        <div>
+                            <div class="h-44 bg-emerald-50 rounded-xl mb-4 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=600&q=80"
+                                    alt="Folding Wheelchair" draggable="false"
+                                    class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                                <span
+                                    class="absolute top-2.5 left-2.5 bg-white/90 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">Mobility</span>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-base sm:text-lg">Wheelchair (Folding)</h4>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1">Lightweight and comfortable mobility
+                                wheelchair for patients.</p>
+                        </div>
+                        <button type="button" onclick="openModal('Wheelchair Rental')"
+                            class="mt-5 w-full bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition">Book
+                            / Enquire</button>
+                    </div>
+
+                    <div
+                        class="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] snap-start bg-white rounded-2xl p-5 shadow-sm hover:shadow-md border border-slate-100 flex-shrink-0 flex flex-col justify-between transition">
+                        <div>
+                            <div class="h-44 bg-emerald-50 rounded-xl mb-4 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=600&q=80"
+                                    alt="Suction Machine" draggable="false"
+                                    class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                                <span
+                                    class="absolute top-2.5 left-2.5 bg-white/90 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">Critical
+                                    Care</span>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-base sm:text-lg">Suction Machine</h4>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1">Portable mucus and fluid removal suction
+                                apparatus.</p>
+                        </div>
+                        <button type="button" onclick="openModal('Suction Machine Rental')"
+                            class="mt-5 w-full bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition">Book
+                            / Enquire</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section (Responsive + Working Arrows + Swipe + Auto-Scroll) -->
+    <section id="gallery" class="py-14 sm:py-20 bg-slate-100 px-4 overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <!-- Section Header -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-12">
+                <div class="min-w-0">
+                    <span
+                        class="inline-flex items-center gap-1.5 text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full font-semibold text-xs uppercase tracking-wider">
+                        <i class="fa-solid fa-images"></i> Visual Journey
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mt-2.5">
+                        Our Gallery &amp; Care Moments
+                    </h2>
+                    <p class="text-slate-600 text-xs sm:text-sm mt-1 max-w-2xl">
+                        A glimpse into our professional healthcare support and dedicated patient care services.
+                    </p>
+                </div>
+
+                <!-- Gallery Left / Right Arrows -->
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <button type="button" id="galleryPrevBtn" aria-label="Previous Gallery Slide"
+                        class="w-10 h-10 sm:w-11 sm:h-11 bg-white hover:bg-emerald-600 active:scale-95 text-emerald-800 hover:text-white rounded-xl shadow-sm border border-slate-200 flex items-center justify-center transition cursor-pointer">
+                        <i class="fa-solid fa-chevron-left text-sm pointer-events-none"></i>
+                    </button>
+                    <button type="button" id="galleryNextBtn" aria-label="Next Gallery Slide"
+                        class="w-10 h-10 sm:w-11 sm:h-11 bg-white hover:bg-emerald-600 active:scale-95 text-emerald-800 hover:text-white rounded-xl shadow-sm border border-slate-200 flex items-center justify-center transition cursor-pointer">
+                        <i class="fa-solid fa-chevron-right text-sm pointer-events-none"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Gallery Carousel (1 Col Mobile, 2 Cols Tablet, 3 Cols Desktop) -->
+            <div id="gallerySlider"
+                class="flex gap-4 sm:gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-3 cursor-grab active:cursor-grabbing select-none touch-pan-y">
+
+                <div
+                    class="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] snap-start shrink-0 h-64 sm:h-72 lg:h-80 rounded-2xl overflow-hidden shadow-md bg-white relative group">
+                    <img src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=800&q=80"
+                        alt="Nursing Care" draggable="false"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-500 pointer-events-none">
+                    <span
+                        class="absolute top-3 left-3 bg-emerald-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm">
+                        24/7 Nursing
+                    </span>
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/15 to-transparent flex items-end p-4 sm:p-6">
+                        <p class="text-white font-bold text-sm sm:text-base lg:text-lg leading-snug">
+                            Professional 24/7 Nursing Support
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    class="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] snap-start shrink-0 h-64 sm:h-72 lg:h-80 rounded-2xl overflow-hidden shadow-md bg-white relative group">
+                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=80"
+                        alt="Administration & Care" draggable="false"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-500 pointer-events-none">
+                    <span
+                        class="absolute top-3 left-3 bg-emerald-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm">
+                        Care Team
+                    </span>
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/15 to-transparent flex items-end p-4 sm:p-6">
+                        <p class="text-white font-bold text-sm sm:text-base lg:text-lg leading-snug">
+                            Care Coordination &amp; Administration
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    class="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] snap-start shrink-0 h-64 sm:h-72 lg:h-80 rounded-2xl overflow-hidden shadow-md bg-white relative group">
+                    <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80"
+                        alt="Medical Equipment" draggable="false"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-500 pointer-events-none">
+                    <span
+                        class="absolute top-3 left-3 bg-emerald-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm">
+                        ICU Setup
+                    </span>
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/15 to-transparent flex items-end p-4 sm:p-6">
+                        <p class="text-white font-bold text-sm sm:text-base lg:text-lg leading-snug">
+                            Home ICU &amp; Medical Setup
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    class="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] snap-start shrink-0 h-64 sm:h-72 lg:h-80 rounded-2xl overflow-hidden shadow-md bg-white relative group">
+                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80"
+                        alt="Doctor Visit" draggable="false"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-500 pointer-events-none">
+                    <span
+                        class="absolute top-3 left-3 bg-emerald-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm">
+                        Home Visit
+                    </span>
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/15 to-transparent flex items-end p-4 sm:p-6">
+                        <p class="text-white font-bold text-sm sm:text-base lg:text-lg leading-snug">
+                            Expert Doctor Visit at Home
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    class="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] snap-start shrink-0 h-64 sm:h-72 lg:h-80 rounded-2xl overflow-hidden shadow-md bg-white relative group">
+                    <img src="https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=800&q=80"
+                        alt="Physiotherapy" draggable="false"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-500 pointer-events-none">
+                    <span
+                        class="absolute top-3 left-3 bg-emerald-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm">
+                        Rehabilitation
+                    </span>
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/15 to-transparent flex items-end p-4 sm:p-6">
+                        <p class="text-white font-bold text-sm sm:text-base lg:text-lg leading-snug">
+                            Advanced Home Physiotherapy
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    class="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] snap-start shrink-0 h-64 sm:h-72 lg:h-80 rounded-2xl overflow-hidden shadow-md bg-white relative group">
+                    <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80"
+                        alt="Emergency Ambulance" draggable="false"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-500 pointer-events-none">
+                    <span
+                        class="absolute top-3 left-3 bg-red-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm">
+                        Emergency
+                    </span>
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/15 to-transparent flex items-end p-4 sm:p-6">
+                        <p class="text-white font-bold text-sm sm:text-base lg:text-lg leading-snug">
+                            24/7 Emergency Ambulance Support
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Map Section (Responsive for Phone, Tablet & Laptop) -->
+    <section class="py-12 sm:py-16 px-4 max-w-7xl mx-auto w-full">
+        <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-10">
+            <span class="text-emerald-600 font-semibold text-xs uppercase tracking-wider">Our Location</span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mt-1.5 mb-2">
+                Find Us On Google Map
+            </h2>
+            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                T-2532 G.F, Gali No-21A, Baljeet Nagar, Near Vishwakarma Colony, Patel Nagar, East Central Delhi - 110008
+            </p>
+        </div>
+
+        <div class="rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border border-slate-200 bg-slate-100 w-full">
+            <div id="baljeetNagarMap" class="w-full h-64 sm:h-80 lg:h-96 z-10"></div>
+        </div>
+
+        <div class="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-emerald-50/70 border border-emerald-100 rounded-2xl px-4 py-3 text-xs sm:text-sm w-full">
+            <span class="text-slate-700 font-medium flex items-start sm:items-center gap-2 min-w-0">
+                <i class="fa-solid fa-location-dot text-emerald-600 mt-0.5 sm:mt-0 shrink-0"></i>
+                <span class="break-words">Baljeet Nagar, Patel Nagar, East Central Delhi - 110008</span>
+            </span>
+            <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto shrink-0">
+                <a href="https://www.google.com/maps/search/?api=1&query=Baljeet+Nagar+Patel+Nagar+New+Delhi+110008"
+                    target="_blank" rel="noopener noreferrer"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-2.5 sm:py-2 rounded-xl transition">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>Open in Google Maps</span>
+                </a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=Baljeet+Nagar+Patel+Nagar+New+Delhi+110008"
+                    target="_blank" rel="noopener noreferrer"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-emerald-800 border border-emerald-200 font-semibold px-4 py-2.5 sm:py-2 rounded-xl transition">
+                    <i class="fa-solid fa-route"></i>
+                    <span>Directions</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctor / Leadership Section -->
+    <section id="team" class="bg-emerald-900 text-white py-14 sm:py-20 px-4">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8 sm:gap-12 items-center">
+            <div class="min-w-0">
+                <span class="text-emerald-400 font-semibold text-xs sm:text-sm uppercase tracking-wider">Expert Leadership</span>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold mt-2 mb-4 sm:mb-6 leading-tight">
+                    Committed to Healing with Compassion &amp; Experience
+                </h2>
+                <p class="text-slate-200/90 text-sm sm:text-base leading-relaxed mb-6">
+                    Under the visionary guidance of experienced medical professionals, Unique Home Patient Care ensures
+                    that every patient receives hospital-grade care and undivided attention in familiar surroundings.
+                </p>
+                <div class="flex items-center gap-4 bg-emerald-800/75 hover:bg-emerald-800 p-4 sm:p-5 rounded-2xl border border-emerald-600/60 transition">
+                    <div class="w-12 h-12 bg-emerald-600 rounded-xl flex items-center justify-center text-xl sm:text-2xl font-bold shrink-0 shadow-sm">
+                        <i class="fa-solid fa-user-doctor"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h4 class="font-bold text-base sm:text-lg text-white truncate">Dr. Praduman Singh (MBBS)</h4>
+                        <p class="text-xs sm:text-sm text-emerald-300">20+ Years of Experience in Medicine &amp; Healthcare Delivery</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-emerald-800/90 p-6 sm:p-8 rounded-2xl sm:rounded-3xl border border-emerald-700/80 shadow-lg space-y-5 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-xl sm:text-2xl font-bold text-white">Directors &amp; Coordinators</h3>
+                    <span class="text-[11px] uppercase tracking-wider font-semibold bg-emerald-900/70 text-emerald-300 px-2.5 py-1 rounded-full shrink-0">
+                        Direct Desk
+                    </span>
+                </div>
+
+                <div class="space-y-3.5">
+                    <div class="flex justify-between items-center gap-3 bg-emerald-950/45 hover:bg-emerald-950/65 p-4 rounded-xl border border-emerald-700/50 transition">
+                        <div class="min-w-0">
+                            <h4 class="font-bold text-sm sm:text-base text-white truncate">Vandana Pandey</h4>
+                            <p class="text-xs text-emerald-300 mt-0.5">Director</p>
+                        </div>
+                        <a href="tel:+918840348116"
+                            class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs px-3.5 sm:px-4 py-2 rounded-lg font-semibold transition shrink-0 inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>Call</span>
+                        </a>
+                    </div>
+
+                    <div class="flex justify-between items-center gap-3 bg-emerald-950/45 hover:bg-emerald-950/65 p-4 rounded-xl border border-emerald-700/50 transition">
+                        <div class="min-w-0">
+                            <h4 class="font-bold text-sm sm:text-base text-white truncate">Shivam Shukla</h4>
+                            <p class="text-xs text-emerald-300 mt-0.5">Coordinator</p>
+                        </div>
+                        <a href="tel:+919621099003"
+                            class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs px-3.5 sm:px-4 py-2 rounded-lg font-semibold transition shrink-0 inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>Call</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media Links Section -->
+    <section class="py-12 sm:py-16 bg-slate-900 text-white px-4 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto text-center space-y-5 sm:space-y-6">
+            <div>
+                <h3 class="text-xl sm:text-2xl font-bold">Connect With Us on Social Media</h3>
+                <p class="text-slate-400 text-xs sm:text-sm max-w-xl mx-auto mt-1.5">
+                    Follow our official channels for health tips, updates, and patient care guidance.
+                </p>
+            </div>
+            <div class="flex justify-center items-center gap-3 sm:gap-4 flex-wrap">
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"
+                    class="w-11 h-11 sm:w-12 sm:h-12 bg-slate-800 hover:bg-blue-600 rounded-xl flex items-center justify-center text-lg sm:text-xl transition">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                    class="w-11 h-11 sm:w-12 sm:h-12 bg-slate-800 hover:bg-pink-600 rounded-xl flex items-center justify-center text-lg sm:text-xl transition">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube"
+                    class="w-11 h-11 sm:w-12 sm:h-12 bg-slate-800 hover:bg-red-600 rounded-xl flex items-center justify-center text-lg sm:text-xl transition">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+                <a href="https://wa.me/919621099003" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+                    class="w-11 h-11 sm:w-12 sm:h-12 bg-slate-800 hover:bg-green-600 rounded-xl flex items-center justify-center text-lg sm:text-xl transition">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-slate-950 text-slate-400 py-12 sm:py-14 px-4 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-12 mb-8">
+            <div class="space-y-3.5 min-w-0">
+                <a href="#top" class="text-white text-lg sm:text-xl font-bold inline-flex items-center gap-2.5">
+                    <img src="assets/logo.png" alt="Unique Home Patient Care Logo"
+                        class="w-9 h-9 rounded-full object-cover border border-slate-700 shrink-0">
+                    <span>Unique Home Patient Care</span>
+                </a>
+                <p class="text-xs sm:text-sm leading-relaxed text-slate-400">
+                    Your trusted partner in health and recovery. Professional healthcare services delivered with compassion at home.
+                </p>
+            </div>
+
+            <div class="min-w-0">
+                <h4 class="text-white font-bold mb-3.5 text-xs sm:text-sm uppercase tracking-wider">Quick Links</h4>
+                <ul class="space-y-2 text-xs sm:text-sm">
+                    <li><a href="#top" class="hover:text-white transition">Home</a></li>
+                    <li><a href="#services" class="hover:text-white transition">Our Services</a></li>
+                    <li><a href="#equipments" class="hover:text-white transition">Equipments</a></li>
+                    <li><a href="#gallery" class="hover:text-white transition">Gallery</a></li>
+                    <li><a href="#team" class="hover:text-white transition">Medical Team</a></li>
+                </ul>
+            </div>
+
+            <div class="min-w-0">
+                <h4 class="text-white font-bold mb-3.5 text-xs sm:text-sm uppercase tracking-wider">Contact Numbers</h4>
+                <ul class="space-y-2.5 text-xs sm:text-sm">
+                    <li>
+                        <a href="tel:+919621099003" class="hover:text-white transition inline-flex items-center gap-2">
+                            <i class="fa-solid fa-phone text-emerald-500 shrink-0"></i>
+                            <span>+91-8874154462</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+918840348116" class="hover:text-white transition inline-flex items-center gap-2">
+                            <i class="fa-solid fa-phone text-emerald-500 shrink-0"></i>
+                            <span>+91-9580325626</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="mailto:arvindkumarsingh1170@gmail.com"
+                            class="hover:text-white transition flex items-start gap-2 text-xs break-all">
+                            <i class="fa-solid fa-envelope text-emerald-500 mt-0.5 shrink-0"></i>
+                            <span>arvindkumarsingh1170@gmail.com
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="min-w-0">
+                <h4 class="text-white font-bold mb-3.5 text-xs sm:text-sm uppercase tracking-wider">Office Address</h4>
+                <p class="text-xs sm:text-sm leading-relaxed text-slate-400">
+                    T-2532 G.F, Gali No-21A, Baljeet Nagar, Near Vishwakarma Colony, Patel Nagar, East Central Delhi - 110008
+                </p>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto pt-6 sm:pt-8 border-t border-slate-900 text-center text-xs text-slate-500">
+            Copyright © 2026 Unique Home Patient Care Pvt. Ltd. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Go to Top Button -->
+    <div class="fixed bottom-6 left-6 z-40">
+        <a href="#top"
+            class="w-12 h-12 bg-slate-800 hover:bg-slate-700 text-white rounded-full flex items-center justify-center shadow-lg text-lg transition"
+            title="Go to Top">
+            <i class="fa-solid fa-arrow-up"></i>
+        </a>
+    </div>
+
+    <!-- Floating Action Buttons -->
+    <div class="fixed bottom-6 right-6 flex flex-col gap-3 z-40">
+        <a href="https://wa.me/919621099003?text=Hello,%20I%20need%20urgent%20home%20patient%20care%20service."
+            target="_blank" rel="noopener noreferrer"
+            class="w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center shadow-xl text-2xl transition transform hover:scale-105"
+            title="Chat on WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+        <a href="tel:+919621099003"
+            class="w-14 h-14 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full flex items-center justify-center shadow-xl text-xl transition transform hover:scale-105"
+            title="Call Now">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal"
+        class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl">
+            <button type="button" onclick="closeModal()"
+                class="absolute top-5 right-5 text-slate-400 hover:text-slate-700 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-2xl font-bold text-slate-900 mb-1" id="modalTitle">Book Healthcare Service</h3>
+            <p class="text-slate-500 text-xs mb-6">Enter your details to instantly connect with our care coordinator.</p>
+            <form id="modalForm" onsubmit="submitModalForm(event)" class="space-y-4">
+                <div>
+                    <label for="mName" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Your Name</label>
+                    <input type="text" id="mName" required
+                        class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                        placeholder="Enter your full name">
+                </div>
+                <div>
+                    <label for="mPhone" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Phone Number</label>
+                    <input type="tel" id="mPhone" required pattern="[0-9]{10}" maxlength="10" inputmode="numeric"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                        placeholder="10-digit mobile number">
+                </div>
+                <div>
+                    <label for="mServiceInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Service / Equipment Required</label>
+                    <input type="text" id="mServiceInput" readonly
+                        class="w-full px-4 py-3 rounded-xl border border-slate-100 bg-slate-50 text-slate-700 text-sm font-semibold">
+                </div>
+                <button type="submit"
+                    class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3.5 rounded-xl transition shadow-md text-sm flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Send via WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- External Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
