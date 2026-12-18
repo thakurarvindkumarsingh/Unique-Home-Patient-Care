@@ -226,6 +226,9 @@ async function submitHeroForm(e) {
     submitBtn.disabled = true;
 
     if (sendMethod === "email") {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 7000);
+
         try {
             const response = await fetch(`https://formsubmit.co/ajax/${ownerEmail}`, {
                 method: "POST",
@@ -233,6 +236,7 @@ async function submitHeroForm(e) {
                     "Content-Type": "application/json",
                     "Accept": "application/json"
                 },
+                signal: controller.signal,
                 body: JSON.stringify({
                     _subject: `New Patient Enquiry: ${service}`,
                     Name: name,
@@ -241,19 +245,22 @@ async function submitHeroForm(e) {
                 })
             });
 
-            if (response.ok) {
+            clearTimeout(timeoutId);
+            const data = await response.json().catch(() => ({}));
+
+            if (response.ok && data.success !== "false") {
                 statusEl.className = "text-xs font-medium rounded-xl px-3.5 py-2.5 bg-emerald-50 text-emerald-800 border border-emerald-200";
                 statusEl.textContent = "Request sent to Email! Our coordinator will contact you shortly.";
                 document.getElementById("heroForm").reset();
             } else {
-                throw new Error("Email service fallback");
+                throw new Error(data.message || "Email service fallback");
             }
         } catch (_) {
+            clearTimeout(timeoutId);
             const subject = `New Patient Enquiry: ${service}`;
             const body = `Name: ${name}\r\nPhone: ${phone}\r\nService: ${service}`;
-            window.location.href = `mailto:${ownerEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-            statusEl.className = "text-xs font-medium rounded-xl px-3.5 py-2.5 bg-blue-50 text-blue-800 border border-blue-200";
-            statusEl.textContent = "Opened your mail app with pre-filled details.";
+            statusEl.className = "text-xs font-medium rounded-xl px-3.5 py-2.5 bg-amber-50 text-amber-900 border border-amber-200";
+            statusEl.innerHTML = `Email server slow/blocked hai. <a href="mailto:${ownerEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}" class="underline font-semibold">Yahan click karke Gmail/Mail se bhejein</a> ya WhatsApp option chunein.`;
         }
     } else {
         const msg = `*New Patient Enquiry*\n*Name:* ${name}\n*Phone:* ${phone}\n*Service:* ${service}`;
