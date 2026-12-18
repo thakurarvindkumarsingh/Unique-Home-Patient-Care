@@ -272,7 +272,6 @@ async function submitHeroForm(e) {
 
     submitBtn.disabled = false;
 }
-
 // Booking Modal Handlers
 const bookingModal = document.getElementById("bookingModal");
 const modalTitle = document.getElementById("modalTitle");
