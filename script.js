@@ -2,8 +2,8 @@
 // const ownerEmail = "uniquehomepatientcareprivateli@gmail.com";
 
 
-const ownerWhatsApp = "919621099003";      
-const ownerEmail = "arvindkumarsingh1170@gmail.com";      
+const ownerWhatsApp = "918874154462";      
+const ownerEmail = "uniquehomepatientcareprivateli@gmail.com";      
 
 // Reusable Drag-to-Scroll Helper for Horizontal Sliders
 function enableDragScroll(sliderEl, getTimerFn) {
